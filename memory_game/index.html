@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Memory Match Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <div class="logo">
+                <h1><i class="fas fa-brain"></i> Memory Match</h1>
+                <p class="subtitle">Test your memory and concentration!</p>
+            </div>
+            
+            <div class="game-controls">
+                <button class="btn" id="new-game-btn">
+                    <i class="fas fa-plus-circle"></i> New Game
+                </button>
+                <button class="btn" id="pause-btn">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button class="btn" id="sound-btn">
+                    <i class="fas fa-volume-up"></i> Sound
+                </button>
+                <button class="btn" id="help-btn">
+                    <i class="fas fa-question-circle"></i> Help
+                </button>
+            </div>
+        </header>
+
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Time</h3>
+                    <p id="timer">00:00</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Moves</h3>
+                    <p id="moves">0</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Accuracy</h3>
+                    <p id="accuracy">0%</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Score</h3>
+                    <p id="score">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <!-- Game Board -->
+            <div class="game-board" id="game-board">
+                <!-- Cards will be dynamically added here -->
+                <div class="loading-screen">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading game board...</p>
+                </div>
+            </div>
+            
+            <!-- Difficulty Selector -->
+            <div class="difficulty-selector">
+                <h3><i class="fas fa-sliders-h"></i> Difficulty</h3>
+                <div class="difficulty-options">
+                    <button class="difficulty-btn active" data-difficulty="easy">
+                        <i class="fas fa-baby"></i> Easy (4x4)
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="medium">
+                        <i class="fas fa-user"></i> Medium (4x5)
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="hard">
+                        <i class="fas fa-rocket"></i> Hard (6x6)
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Game Instructions -->
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> How to Play</h3>
+                <ul>
+                    <li><i class="fas fa-mouse-pointer"></i> Click on cards to flip them</li>
+                    <li><i class="fas fa-exchange-alt"></i> Match two identical cards</li>
+                    <li><i class="fas fa-brain"></i> Remember card positions</li>
+                    <li><i class="fas fa-tachometer-alt"></i> Complete with fewest moves</li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3><i class="fas fa-chart-line"></i> Progress</h3>
+                <span id="progress-text">0/8 pairs found</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Game Footer -->
+        <footer class="game-footer">
+            <div class="footer-section">
+                <h4><i class="fas fa-gamepad"></i> Game Features</h4>
+                <div class="features">
+                    <span class="feature"><i class="fas fa-sync-alt"></i> Multiple difficulties</span>
+                    <span class="feature"><i class="fas fa-history"></i> Move tracking</span>
+                    <span class="feature"><i class="fas fa-chart-bar"></i> Statistics</span>
+                    <span class="feature"><i class="fas fa-award"></i> Scoring system</span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-lightbulb"></i> Learning Points</h4>
+                <ul>
+                    <li>Game state management</li>
+                    <li>DOM manipulation</li>
+                    <li>Event handling</li>
+                    <li>Algorithm implementation</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-cog"></i> Game Settings</h4>
+                <div class="settings">
+                    <div class="setting">
+                        <label for="card-theme">Card Theme:</label>
+                        <select id="card-theme">
+                            <option value="emoji">Emoji</option>
+                            <option value="animals">Animals</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="shapes">Shapes</option>
+                        </select>
+                    </div>
+                    <div class="setting">
+                        <label for="flip-speed">Flip Speed:</label>
+                        <select id="flip-speed">
+                            <option value="fast">Fast</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="slow">Slow</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="game-over-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> Congratulations!</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="stat-label">Time</span>
+                            <span class="stat-value" id="final-time">00:00</span>
+                        </div>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-shoe-prints"></i>
+                        <div>
+                            <span class="stat-label">Moves</span>
+                            <span class="stat-value" id="final-moves">0</span>
+                        </div>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-percentage"></i>
+                        <div>
+                            <span class="stat-label">Accuracy</span>
+                            <span class="stat-value" id="final-accuracy">0%</span>
+                        </div>
+                    </div>
+                    <div class="result-stat">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <span class="stat-label">Score</span>
+                            <span class="stat-value" id="final-score">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="performance-rating">
+                    <h3>Performance Rating</h3>
+                    <div class="rating-stars" id="rating-stars">
+                        <!-- Stars will be added dynamically -->
+                    </div>
+                    <p id="performance-message">Good job! Try for more stars!</p>
+                </div>
+                
+                <div class="high-score">
+                    <h4><i class="fas fa-crown"></i> New High Score!</h4>
+                    <div class="score-form">
+                        <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+                        <button class="btn" id="save-score-btn">Save Score</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn" id="play-again-btn">
+                    <i class="fas fa-redo"></i> Play Again
+                </button>
+                <button class="btn" id="share-btn">
+                    <i class="fas fa-share-alt"></i> Share Result
+                </button>
+                <button class="btn" id="new-game-modal-btn">
+                    <i class="fas fa-plus-circle"></i> New Game
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="help-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-question-circle"></i> How to Play Memory Match</h2>
+                <button class="close-modal" id="close-help-modal">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="help-section">
+                    <h3><i class="fas fa-gamepad"></i> Game Rules</h3>
+                    <p>The goal is to find all matching pairs of cards in the fewest moves and shortest time possible.</p>
+                    
+                    <div class="rules">
+                        <div class="rule">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <div>
+                                <h4>1. Flip Cards</h4>
+                                <p>Click on any card to flip it and reveal its symbol.</p>
+                            </div>
+                        </div>
+                        <div class="rule">
+                            <i class="fas fa-exchange-alt"></i>
+                            <div>
+                                <h4>2. Find Matches</h4>
+                                <p>Click another card to try and find its matching pair.</p>
+                            </div>
+                        </div>
+                        <div class="rule">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>3. Successful Match</h4>
+                                <p>If two cards match, they stay face up and you earn points.</p>
+                            </div>
+                        </div>
+                        <div class="rule">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <h4>4. No Match</h4>
+                                <p>If cards don't match, they flip back over after a short delay.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-section">
+                    <h3><i class="fas fa-star"></i> Scoring System</h3>
+                    <ul>
+                        <li><strong>Base Score:</strong> 100 points per matched pair</li>
+                        <li><strong>Time Bonus:</strong> Faster completion = higher bonus</li>
+                        <li><strong>Move Bonus:</strong> Fewer moves = higher bonus</li>
+                        <li><strong>Difficulty Multiplier:</strong> Harder levels give more points</li>
+                    </ul>
+                </div>
+                
+                <div class="help-section">
+                    <h3><i class="fas fa-lightbulb"></i> Tips & Strategies</h3>
+                    <div class="tips">
+                        <div class="tip">
+                            <i class="fas fa-brain"></i>
+                            <p>Try to remember card positions as you play</p>
+                        </div>
+                        <div class="tip">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Start from corners and work your way inward</p>
+                        </div>
+                        <div class="tip">
+                            <i class="fas fa-history"></i>
+                            <p>Focus on finding pairs systematically</p>
+                        </div>
+                        <div class="tip">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <p>Take your time, accuracy is more important than speed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle" id="notification-icon"></i>
+        <span id="notification-text">Game started!</span>
+    </div>
+
+    <!-- Sound Elements (for audio feedback) -->
+    <audio id="flip-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" preload="auto"></audio>
+    <audio id="match-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" preload="auto"></audio>
+    <audio id="win-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-trumpet-2018.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

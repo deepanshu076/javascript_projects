@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Live Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="avatar" id="user-avatar">
+                    <img src="" alt="User Avatar" id="avatar-img">
+                    <span class="status online" id="user-status"></span>
+                </div>
+                <div class="user-info">
+                    <h3 id="username-display"></h3>
+                    <p class="user-email" id="user-email"></p>
+                </div>
+                <button class="btn-icon" id="logout-btn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-contacts" placeholder="Search contacts...">
+                <button class="btn-icon" id="clear-search" title="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Contacts List -->
+            <div class="contacts-header">
+                <h4><i class="fas fa-users"></i> Contacts</h4>
+                <span class="badge" id="online-count">0</span>
+            </div>
+
+            <div class="contacts-list" id="contacts-list">
+                <!-- Contacts will be dynamically added here -->
+                <div class="contact-item" data-id="general">
+                    <div class="contact-avatar">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h5>General Chat</h5>
+                        <p class="last-message">Welcome to the general chat!</p>
+                    </div>
+                    <div class="contact-meta">
+                        <span class="time">Now</span>
+                        <span class="unread hidden">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Group Button -->
+            <button class="btn-create-group" id="create-group-btn">
+                <i class="fas fa-plus-circle"></i> Create Group
+            </button>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-chat">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-info">
+                    <div class="chat-avatar">
+                        <i class="fas fa-hashtag" id="chat-icon"></i>
+                        <img id="chat-avatar-img" src="" alt="" style="display: none;">
+                        <span class="status" id="chat-status"></span>
+                    </div>
+                    <div class="chat-details">
+                        <h2 id="chat-title">General Chat</h2>
+                        <p id="chat-status-text">Online • 5 members</p>
+                    </div>
+                </div>
+
+                <div class="chat-actions">
+                    <button class="btn-icon" id="video-call-btn" title="Video Call">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button class="btn-icon" id="audio-call-btn" title="Audio Call">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button class="btn-icon" id="search-chat-btn" title="Search Messages">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn-icon" id="more-options-btn" title="More options">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#"><i class="fas fa-user-friends"></i> View Members</a>
+                            <a href="#"><i class="fas fa-bell"></i> Mute Notifications</a>
+                            <a href="#"><i class="fas fa-trash"></i> Clear Chat</a>
+                            <a href="#"><i class="fas fa-cog"></i> Chat Settings</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messages-container">
+                <!-- Date Separator -->
+                <div class="date-separator">
+                    <span>Today</span>
+                </div>
+
+                <!-- Messages will be dynamically added here -->
+                <div class="message welcome">
+                    <div class="message-content">
+                        <p>Welcome to the chat! Start a conversation by typing a message below.</p>
+                    </div>
+                    <div class="message-time">Now</div>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="message-input">
+                <div class="input-actions">
+                    <button class="btn-icon" id="emoji-btn" title="Emoji">
+                        <i class="far fa-smile"></i>
+                    </button>
+                    <button class="btn-icon" id="attach-btn" title="Attach File">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="btn-icon" id="gif-btn" title="GIF">
+                        <i class="fas fa-photo-video"></i>
+                    </button>
+                </div>
+
+                <div class="input-wrapper">
+                    <textarea 
+                        id="message-input" 
+                        placeholder="Type a message..."
+                        rows="1"
+                        maxlength="1000"
+                    ></textarea>
+                    <div class="input-helper">
+                        <span id="char-count">0/1000</span>
+                        <button class="btn-send" id="send-btn" title="Send message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typing-indicator">
+                    <span id="typing-text"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar (User Info) -->
+        <div class="right-sidebar">
+            <div class="sidebar-header">
+                <h4><i class="fas fa-info-circle"></i> Chat Info</h4>
+                <button class="btn-icon" id="close-sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="chat-details-section">
+                <div class="group-avatar" id="group-avatar-display">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3 id="sidebar-chat-title">General Chat</h3>
+                <p class="chat-description" id="chat-description">Public group for general discussions</p>
+                
+                <div class="chat-stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span>5 <small>Members</small></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>24h <small>Active</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="members-section">
+                <h5><i class="fas fa-user-friends"></i> Members</h5>
+                <div class="members-list" id="members-list">
+                    <!-- Members will be added dynamically -->
+                </div>
+            </div>
+
+            <div class="media-section">
+                <h5><i class="fas fa-photo-video"></i> Media & Files</h5>
+                <div class="media-grid">
+                    <div class="media-item">
+                        <i class="fas fa-image"></i>
+                        <span>12 Photos</span>
+                    </div>
+                    <div class="media-item">
+                        <i class="fas fa-file"></i>
+                        <span>5 Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-danger" id="leave-chat-btn">
+                    <i class="fas fa-sign-out-alt"></i> Leave Chat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="create-group-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-users"></i> Create New Group</h3>
+            <div class="form-group">
+                <label>Group Name</label>
+                <input type="text" id="group-name" placeholder="Enter group name">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="group-description" placeholder="Optional description"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Add Members</label>
+                <div class="member-selection" id="member-selection">
+                    <!-- Member checkboxes will be added here -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancel-group">Cancel</button>
+                <button class="btn-primary" id="create-group">Create Group</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-user-edit"></i> Edit Profile</h3>
+            <div class="profile-edit">
+                <div class="avatar-upload">
+                    <div class="avatar-preview" id="avatar-preview">
+                        <img src="" alt="Avatar Preview">
+                    </div>
+                    <input type="file" id="avatar-upload" accept="image/*">
+                    <button class="btn-secondary" id="change-avatar">Change Avatar</button>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="edit-username">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <input type="text" id="edit-status" placeholder="What's on your mind?">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="edit-email">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancel-edit">Cancel</button>
+                <button class="btn-primary" id="save-profile">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="chat-notification">
+        <span id="chat-notification-text"></span>
+    </div>
+
+    <!-- Emoji Picker -->
+    <div class="emoji-picker" id="emoji-picker">
+        <div class="emoji-categories">
+            <button class="emoji-category active" data-category="smileys">😀</button>
+            <button class="emoji-category" data-category="people">👋</button>
+            <button class="emoji-category" data-category="animals">🐱</button>
+            <button class="emoji-category" data-category="food">🍕</button>
+        </div>
+        <div class="emoji-grid" id="emoji-grid">
+            <!-- Emojis will be loaded here -->
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder 🍳</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <h1><i class="fas fa-utensils"></i> RecipeFinder</h1>
+                <p class="tagline">Discover delicious recipes from around the world</p>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-bar">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search for recipes (e.g., pasta, chicken, salad)">
+                        <button id="clear-search" class="clear-btn" title="Clear search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <button id="search-btn" class="btn-primary">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                
+                <div class="search-tips">
+                    <span>Try: <span class="tip">pizza</span>, <span class="tip">vegan</span>, <span class="tip">dessert</span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Filters Sidebar -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3><i class="fas fa-filter"></i> Filters</h3>
+                    
+                    <div class="filter-group">
+                        <h4><i class="fas fa-utensil-spoon"></i> Meal Type</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="mealType" value="main course" checked>
+                                <span class="checkmark"></span>
+                                Main Course
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="mealType" value="dessert">
+                                <span class="checkmark"></span>
+                                Dessert
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="mealType" value="appetizer">
+                                <span class="checkmark"></span>
+                                Appetizer
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="mealType" value="salad">
+                                <span class="checkmark"></span>
+                                Salad
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="mealType" value="breakfast">
+                                <span class="checkmark"></span>
+                                Breakfast
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="mealType" value="soup">
+                                <span class="checkmark"></span>
+                                Soup
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4><i class="fas fa-clock"></i> Max Cooking Time</h4>
+                        <div class="time-slider">
+                            <input type="range" id="cooking-time" min="0" max="180" value="120" step="10">
+                            <div class="time-labels">
+                                <span>Any</span>
+                                <span id="time-value">120 mins</span>
+                                <span>180 mins</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4><i class="fas fa-fire"></i> Max Calories</h4>
+                        <div class="calorie-slider">
+                            <input type="range" id="calories" min="0" max="2000" value="1000" step="100">
+                            <div class="calorie-labels">
+                                <span>Any</span>
+                                <span id="calorie-value">1000 cal</span>
+                                <span>2000 cal</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4><i class="fas fa-heart"></i> Diet Preferences</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="diet" value="vegetarian">
+                                <span class="checkmark"></span>
+                                Vegetarian
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="diet" value="vegan">
+                                <span class="checkmark"></span>
+                                Vegan
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="diet" value="gluten free">
+                                <span class="checkmark"></span>
+                                Gluten Free
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="diet" value="dairy free">
+                                <span class="checkmark"></span>
+                                Dairy Free
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button id="apply-filters" class="btn-primary">
+                        <i class="fas fa-check"></i> Apply Filters
+                    </button>
+                    <button id="reset-filters" class="btn-secondary">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                
+                <div class="api-info">
+                    <h4><i class="fas fa-info-circle"></i> About This App</h4>
+                    <p>This app uses the Spoonacular API to fetch real recipe data. You can search, filter, and save your favorite recipes!</p>
+                    <div class="api-stats">
+                        <div class="stat">
+                            <i class="fas fa-database"></i>
+                            <span>10,000+ Recipes</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-globe"></i>
+                            <span>Global Cuisines</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Recipes Section -->
+            <section class="recipes-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book-open"></i> Recipes</h2>
+                    <div class="results-info">
+                        <span id="results-count">0 recipes found</span>
+                        <div class="sort-options">
+                            <select id="sort-by">
+                                <option value="popularity">Sort by: Popularity</option>
+                                <option value="time">Cooking Time (Low to High)</option>
+                                <option value="calories">Calories (Low to High)</option>
+                                <option value="health">Health Score</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading State -->
+                <div class="loading-state" id="loading">
+                    <div class="spinner">
+                        <i class="fas fa-utensils fa-spin"></i>
+                    </div>
+                    <p>Searching for delicious recipes...</p>
+                </div>
+                
+                <!-- Error State -->
+                <div class="error-state" id="error-state" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="error-message">Unable to fetch recipes. Please try again.</p>
+                    <button id="retry-btn" class="btn-primary">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No recipes found</h3>
+                    <p>Try adjusting your search or filters to find more recipes.</p>
+                </div>
+                
+                <!-- Recipes Grid -->
+                <div class="recipes-grid" id="recipes-grid">
+                    <!-- Recipe cards will be dynamically inserted here -->
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination" style="display: none;">
+                    <button id="prev-page" class="btn-secondary">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div class="page-info">
+                        Page <span id="current-page">1</span> of <span id="total-pages">1</span>
+                    </div>
+                    <button id="next-page" class="btn-secondary">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Recipe Modal -->
+        <div class="modal" id="recipe-modal">
+            <div class="modal-content">
+                <button class="close-modal" id="close-modal">&times;</button>
+                
+                <div class="modal-header">
+                    <h2 id="modal-title">Recipe Title</h2>
+                    <div class="modal-meta">
+                        <span><i class="fas fa-clock"></i> <span id="modal-time">30</span> mins</span>
+                        <span><i class="fas fa-users"></i> <span id="modal-servings">4</span> servings</span>
+                        <span><i class="fas fa-fire"></i> <span id="modal-calories">350</span> cal</span>
+                    </div>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="modal-image">
+                        <img id="modal-image" src="" alt="Recipe Image">
+                    </div>
+                    
+                    <div class="modal-tabs">
+                        <button class="tab-btn active" data-tab="ingredients">
+                            <i class="fas fa-shopping-basket"></i> Ingredients
+                        </button>
+                        <button class="tab-btn" data-tab="instructions">
+                            <i class="fas fa-list-ol"></i> Instructions
+                        </button>
+                        <button class="tab-btn" data-tab="nutrition">
+                            <i class="fas fa-chart-pie"></i> Nutrition
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content active" id="ingredients-tab">
+                        <h3><i class="fas fa-shopping-basket"></i> Ingredients</h3>
+                        <ul id="ingredients-list">
+                            <!-- Ingredients will be added here -->
+                        </ul>
+                        <div class="servings-control">
+                            <span>Adjust servings:</span>
+                            <button id="decrease-servings" class="servings-btn">-</button>
+                            <span id="servings-count">4</span>
+                            <button id="increase-servings" class="servings-btn">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="instructions-tab">
+                        <h3><i class="fas fa-list-ol"></i> Instructions</h3>
+                        <ol id="instructions-list">
+                            <!-- Instructions will be added here -->
+                        </ol>
+                    </div>
+                    
+                    <div class="tab-content" id="nutrition-tab">
+                        <h3><i class="fas fa-chart-pie"></i> Nutrition Facts</h3>
+                        <div class="nutrition-grid" id="nutrition-grid">
+                            <!-- Nutrition facts will be added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button id="save-recipe" class="btn-primary">
+                        <i class="far fa-bookmark"></i> Save Recipe
+                    </button>
+                    <button id="share-recipe" class="btn-secondary">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    <a id="view-source" href="#" target="_blank" class="btn-secondary">
+                        <i class="fas fa-external-link-alt"></i> View Source
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-utensils"></i> RecipeFinder</h4>
+                    <p>Find and discover delicious recipes from around the world.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>API Used</h4>
+                    <p>Powered by <a href="https://spoonacular.com/food-api" target="_blank">Spoonacular API</a></p>
+                    <p class="api-note">Free tier: 150 requests per day</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Learning Objectives</h4>
+                    <ul>
+                        <li>API Integration</li>
+                        <li>Search & Filtering</li>
+                        <li>Responsive Design</li>
+                        <li>Async JavaScript</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Built with <i class="fas fa-heart"></i> for learning JavaScript | Data provided by Spoonacular</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

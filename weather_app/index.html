@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather App</h1>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Enter city name...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <button id="location-btn"><i class="fas fa-location-arrow"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <div class="weather-card" id="weather-card">
+                <div class="loading" id="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading...
+                </div>
+                
+                <div class="weather-content" id="weather-content" style="display: none;">
+                    <div class="location">
+                        <h2 id="city-name">--</h2>
+                        <p id="date-time">--</p>
+                    </div>
+                    
+                    <div class="temperature">
+                        <div class="temp-main">
+                            <img id="weather-icon" src="" alt="Weather Icon">
+                            <span id="temp-value">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <p id="weather-description">--</p>
+                    </div>
+                    
+                    <div class="details">
+                        <div class="detail-item">
+                            <i class="fas fa-temperature-high"></i>
+                            <span>Feels Like: <span id="feels-like">--</span>°C</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <span>Humidity: <span id="humidity">--</span>%</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <span>Wind: <span id="wind-speed">--</span> m/s</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="error-message" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p id="error-text">Error message will appear here</p>
+                    <button id="retry-btn">Try Again</button>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-lightbulb"></i> Learning Objectives:</h3>
+                <ul>
+                    <li>Fetching data from weather API</li>
+                    <li>Handling async calls with Fetch API</li>
+                    <li>Managing network errors</li>
+                    <li>Working with JSON responses</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

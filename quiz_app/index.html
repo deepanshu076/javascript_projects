@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="screen" id="welcome-screen">
+            <div class="welcome-card">
+                <h1><i class="fas fa-brain"></i> JavaScript Quiz Challenge</h1>
+                <p class="subtitle">Test your JavaScript knowledge with 10 questions</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Score Tracking</h3>
+                        <p>Real-time score updates</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <h3>60 Second Timer</h3>
+                        <p>Challenge yourself</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Detailed Results</h3>
+                        <p>See your performance</p>
+                    </div>
+                </div>
+                
+                <div class="difficulty-section">
+                    <label for="difficulty">Select Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="all">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <button id="start-btn" class="btn-primary">
+                    <i class="fas fa-play"></i> Start Quiz
+                </button>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> How to Play:</h3>
+                    <ul>
+                        <li>You have 60 seconds to complete the quiz</li>
+                        <li>Answer all 10 questions</li>
+                        <li>Submit your answers when done</li>
+                        <li>View your score and performance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen" id="quiz-screen" style="display: none;">
+            <div class="quiz-header">
+                <div class="header-left">
+                    <h2><i class="fas fa-code"></i> Quiz Time!</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="stats">
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Time: <span id="timer">60</span>s</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <span>Score: <span id="score">0</span></span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Q: <span id="current-q">1</span>/<span id="total-q">10</span></span>
+                        </div>
+                    </div>
+                    
+                    <button id="submit-quiz-btn" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Quiz
+                    </button>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="q-number" id="q-number">Question 1</span>
+                        <span class="difficulty" id="difficulty-badge">Medium</span>
+                    </div>
+                    
+                    <h3 class="question-text" id="question-text">
+                        Loading question...
+                    </h3>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be added by JavaScript -->
+                    </div>
+                    
+                    <div class="feedback" id="feedback" style="display: none;">
+                        <div class="feedback-content">
+                            <i class="fas fa-check" id="feedback-icon"></i>
+                            <div class="feedback-text">
+                                <p id="feedback-message"></p>
+                                <p class="explanation" id="explanation"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prev-btn" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    
+                    <div class="question-indicators" id="question-indicators">
+                        <!-- Question dots will be added here -->
+                    </div>
+                    
+                    <button id="next-btn" class="btn-primary">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen" id="results-screen" style="display: none;">
+            <div class="results-card">
+                <h1><i class="fas fa-chart-bar"></i> Quiz Results</h1>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="circle">
+                            <span id="final-score">0</span>
+                            <span class="percent">%</span>
+                        </div>
+                        <p class="score-label">Your Score</p>
+                    </div>
+                    
+                    <div class="score-details">
+                        <div class="detail-item correct">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <span class="label">Correct</span>
+                                <span class="value" id="correct-count">0</span>
+                            </div>
+                        </div>
+                        <div class="detail-item incorrect">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <span class="label">Incorrect</span>
+                                <span class="value" id="incorrect-count">0</span>
+                            </div>
+                        </div>
+                        <div class="detail-item time">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <span class="label">Time Used</span>
+                                <span class="value" id="time-used">0s</span>
+                            </div>
+                        </div>
+                        <div class="detail-item accuracy">
+                            <i class="fas fa-percentage"></i>
+                            <div>
+                                <span class="label">Accuracy</span>
+                                <span class="value" id="accuracy">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="performance">
+                    <h3><i class="fas fa-medal"></i> Performance</h3>
+                    <p id="performance-message">Keep practicing to improve!</p>
+                </div>
+                
+                <div class="actions">
+                    <div class="save-score">
+                        <input type="text" id="player-name" placeholder="Enter your name">
+                        <button id="save-btn" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Score
+                        </button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="restart-btn" class="btn-secondary">
+                            <i class="fas fa-redo"></i> Play Again
+                        </button>
+                        <button id="home-btn" class="btn-primary">
+                            <i class="fas fa-home"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

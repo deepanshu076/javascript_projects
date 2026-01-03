@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Budget Tracker | Personal Finance Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <h1><i class="fas fa-wallet"></i> BudgetTracker</h1>
+                <p class="subtitle">Take control of your finances</p>
+            </div>
+            
+            <div class="date-display">
+                <div class="date-info">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="current-date">Loading...</span>
+                </div>
+                <button class="btn-icon" id="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <div class="card balance-card">
+                    <div class="card-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Current Balance</h3>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="current-balance">$0.00</h2>
+                        <p class="card-subtitle">Total available funds</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="trend positive" id="balance-trend">
+                            <i class="fas fa-arrow-up"></i> 0%
+                        </span>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+                
+                <div class="card income-card">
+                    <div class="card-header">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Total Income</h3>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="total-income">$0.00</h2>
+                        <p class="card-subtitle">This month</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="income-progress" style="width: 0%"></div>
+                        </div>
+                        <span id="income-target">Budget: $0</span>
+                    </div>
+                </div>
+                
+                <div class="card expense-card">
+                    <div class="card-header">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Total Expenses</h3>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="total-expenses">$0.00</h2>
+                        <p class="card-subtitle">This month</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="expense-progress" style="width: 0%"></div>
+                        </div>
+                        <span id="expense-target">Budget: $0</span>
+                    </div>
+                </div>
+                
+                <div class="card savings-card">
+                    <div class="card-header">
+                        <i class="fas fa-piggy-bank"></i>
+                        <h3>Monthly Savings</h3>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="monthly-savings">$0.00</h2>
+                        <p class="card-subtitle">Saved this month</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="savings-rate" id="savings-rate">0% of income</span>
+                        <button class="btn-icon-small" id="set-savings-goal" title="Set savings goal">
+                            <i class="fas fa-bullseye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Expense Breakdown</h3>
+                        <div class="chart-controls">
+                            <select id="chart-period">
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                                <option value="all">All Time</option>
+                            </select>
+                            <button class="btn-icon" id="export-chart" title="Export Chart">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="expense-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Income vs Expenses</h3>
+                        <div class="chart-controls">
+                            <select id="trend-period">
+                                <option value="3">Last 3 Months</option>
+                                <option value="6">Last 6 Months</option>
+                                <option value="12">Last 12 Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="trend-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions & Input Section -->
+            <div class="transactions-section">
+                <!-- Add Transaction Form -->
+                <div class="input-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-plus-circle"></i> Add Transaction</h3>
+                        <div class="transaction-type-toggle">
+                            <button class="type-btn active" data-type="expense">
+                                <i class="fas fa-minus-circle"></i> Expense
+                            </button>
+                            <button class="type-btn" data-type="income">
+                                <i class="fas fa-plus-circle"></i> Income
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <form id="transaction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transaction-amount">
+                                    <i class="fas fa-dollar-sign"></i> Amount
+                                </label>
+                                <input type="number" id="transaction-amount" 
+                                       placeholder="0.00" step="0.01" min="0.01" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transaction-category">
+                                    <i class="fas fa-tags"></i> Category
+                                </label>
+                                <div class="select-wrapper">
+                                    <select id="transaction-category" required>
+                                        <!-- Categories will be populated by JavaScript -->
+                                    </select>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transaction-description">
+                                    <i class="fas fa-file-alt"></i> Description
+                                </label>
+                                <input type="text" id="transaction-description" 
+                                       placeholder="What was this for?" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transaction-date">
+                                    <i class="fas fa-calendar"></i> Date
+                                </label>
+                                <input type="date" id="transaction-date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="payment-method">
+                                    <i class="fas fa-credit-card"></i> Payment Method
+                                </label>
+                                <div class="select-wrapper">
+                                    <select id="payment-method">
+                                        <option value="cash">Cash</option>
+                                        <option value="credit_card">Credit Card</option>
+                                        <option value="debit_card">Debit Card</option>
+                                        <option value="bank_transfer">Bank Transfer</option>
+                                        <option value="digital_wallet">Digital Wallet</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transaction-tags">
+                                    <i class="fas fa-hashtag"></i> Tags (Optional)
+                                </label>
+                                <input type="text" id="transaction-tags" 
+                                       placeholder="e.g., groceries, essential, luxury">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="quick-add-buttons">
+                                <i class="fas fa-bolt"></i> Quick Add
+                            </button>
+                            <div class="action-buttons">
+                                <button type="reset" class="btn-secondary">
+                                    <i class="fas fa-redo"></i> Clear
+                                </button>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-save"></i> Add Transaction
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="quick-add-grid" id="quick-add-grid">
+                        <!-- Quick add buttons will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Transactions List -->
+                <div class="transactions-list-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-list"></i> Recent Transactions</h3>
+                        <div class="list-controls">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-transactions" placeholder="Search transactions...">
+                            </div>
+                            <div class="filter-dropdown">
+                                <button class="btn-icon" id="filter-btn" title="Filter transactions">
+                                    <i class="fas fa-filter"></i>
+                                </button>
+                                <div class="dropdown-menu" id="filter-menu">
+                                    <div class="filter-group">
+                                        <h5>Transaction Type</h5>
+                                        <label class="checkbox">
+                                            <input type="checkbox" name="type" value="income" checked>
+                                            <span class="checkmark"></span>
+                                            Income
+                                        </label>
+                                        <label class="checkbox">
+                                            <input type="checkbox" name="type" value="expense" checked>
+                                            <span class="checkmark"></span>
+                                            Expense
+                                        </label>
+                                    </div>
+                                    <div class="filter-group">
+                                        <h5>Date Range</h5>
+                                        <label>
+                                            <input type="date" id="filter-start-date">
+                                        </label>
+                                        <label>
+                                            <input type="date" id="filter-end-date">
+                                        </label>
+                                    </div>
+                                    <div class="filter-group">
+                                        <h5>Amount Range</h5>
+                                        <div class="range-inputs">
+                                            <input type="number" id="filter-min-amount" placeholder="Min">
+                                            <span>to</span>
+                                            <input type="number" id="filter-max-amount" placeholder="Max">
+                                        </div>
+                                    </div>
+                                    <div class="filter-actions">
+                                        <button class="btn-secondary" id="apply-filters">Apply</button>
+                                        <button class="btn-secondary" id="clear-filters">Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-icon" id="sort-btn" title="Sort transactions">
+                                <i class="fas fa-sort-amount-down"></i>
+                            </button>
+                            <button class="btn-secondary" id="export-btn">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="transactions-table-container">
+                        <table class="transactions-table" id="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Payment</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-body">
+                                <!-- Transactions will be populated by JavaScript -->
+                                <tr class="empty-row">
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <i class="fas fa-receipt"></i>
+                                            <p>No transactions yet. Add your first transaction above!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            Showing <span id="showing-count">0</span> of <span id="total-count">0</span> transactions
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="btn-icon" id="prev-page" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="page-info">Page <span id="current-page">1</span></span>
+                            <button class="btn-icon" id="next-page" disabled>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Goals & Categories -->
+            <div class="budget-section">
+                <div class="budget-categories">
+                    <div class="section-header">
+                        <h3><i class="fas fa-chart-bar"></i> Budget Categories</h3>
+                        <button class="btn-primary" id="add-category-btn">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    
+                    <div class="categories-grid" id="categories-grid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="savings-goals">
+                    <div class="section-header">
+                        <h3><i class="fas fa-bullseye"></i> Savings Goals</h3>
+                        <button class="btn-primary" id="add-goal-btn">
+                            <i class="fas fa-plus"></i> New Goal
+                        </button>
+                    </div>
+                    
+                    <div class="goals-list" id="goals-list">
+                        <!-- Goals will be populated by JavaScript -->
+                        <div class="empty-goals">
+                            <i class="fas fa-bullseye"></i>
+                            <p>No savings goals yet. Set your first goal!</p>
+                            <button class="btn-secondary" id="create-first-goal">
+                                Create First Goal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-wallet"></i> BudgetTracker</h4>
+                    <p>Take control of your finances with our easy-to-use budget tracking tool.</p>
+                    <div class="app-stats">
+                        <div class="stat">
+                            <i class="fas fa-database"></i>
+                            <span>Data stored locally</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Real-time insights</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Learning Objectives</h4>
+                    <ul>
+                        <li>Financial data management</li>
+                        <li>Chart.js visualization</li>
+                        <li>Local Storage usage</li>
+                        <li>Form validation & handling</li>
+                        <li>Responsive UI design</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Data Management</h4>
+                    <div class="data-actions">
+                        <button class="btn-secondary" id="export-data-btn">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn-secondary" id="import-data-btn">
+                            <i class="fas fa-upload"></i> Import Data
+                        </button>
+                        <button class="btn-danger" id="clear-data-btn">
+                            <i class="fas fa-trash"></i> Clear All Data
+                        </button>
+                    </div>
+                    <p class="data-note">All data is stored in your browser's local storage.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Built with <i class="fas fa-heart"></i> for learning JavaScript | Data visualization with Chart.js</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="category-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-tag"></i> <span id="modal-category-title">Add Category</span></h3>
+            <form id="category-form">
+                <div class="form-group">
+                    <label for="category-name">Category Name</label>
+                    <input type="text" id="category-name" placeholder="e.g., Groceries, Entertainment" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category-type">Type</label>
+                    <div class="select-wrapper">
+                        <select id="category-type" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category-budget">Monthly Budget (Optional)</label>
+                    <input type="number" id="category-budget" placeholder="0.00" step="0.01" min="0">
+                    <small>Leave empty for no budget limit</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category-color">Color</label>
+                    <div class="color-picker" id="color-picker">
+                        <div class="color-option" style="background-color: #FF6B6B;" data-color="#FF6B6B"></div>
+                        <div class="color-option" style="background-color: #4ECDC4;" data-color="#4ECDC4"></div>
+                        <div class="color-option" style="background-color: #FFD166;" data-color="#FFD166"></div>
+                        <div class="color-option" style="background-color: #06D6A0;" data-color="#06D6A0"></div>
+                        <div class="color-option" style="background-color: #118AB2;" data-color="#118AB2"></div>
+                        <div class="color-option" style="background-color: #073B4C;" data-color="#073B4C"></div>
+                        <div class="color-option" style="background-color: #7209B7;" data-color="#7209B7"></div>
+                        <div class="color-option" style="background-color: #F72585;" data-color="#F72585"></div>
+                        <input type="color" id="custom-color" value="#667eea">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category-icon">Icon</label>
+                    <div class="icon-picker" id="icon-picker">
+                        <i class="fas fa-shopping-cart" data-icon="shopping-cart"></i>
+                        <i class="fas fa-utensils" data-icon="utensils"></i>
+                        <i class="fas fa-home" data-icon="home"></i>
+                        <i class="fas fa-car" data-icon="car"></i>
+                        <i class="fas fa-heartbeat" data-icon="heartbeat"></i>
+                        <i class="fas fa-graduation-cap" data-icon="graduation-cap"></i>
+                        <i class="fas fa-film" data-icon="film"></i>
+                        <i class="fas fa-plane" data-icon="plane"></i>
+                        <i class="fas fa-money-bill-wave" data-icon="money-bill-wave"></i>
+                        <i class="fas fa-briefcase" data-icon="briefcase"></i>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-category">Cancel</button>
+                    <button type="submit" class="btn-primary" id="save-category">Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="goal-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-bullseye"></i> <span id="modal-goal-title">New Savings Goal</span></h3>
+            <form id="goal-form">
+                <div class="form-group">
+                    <label for="goal-name">Goal Name</label>
+                    <input type="text" id="goal-name" placeholder="e.g., New Laptop, Vacation" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="goal-target">Target Amount</label>
+                    <input type="number" id="goal-target" placeholder="0.00" step="0.01" min="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="goal-current">Currently Saved</label>
+                    <input type="number" id="goal-current" placeholder="0.00" step="0.01" min="0" value="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="goal-deadline">Target Date</label>
+                    <input type="date" id="goal-deadline" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="goal-priority">Priority</label>
+                    <div class="select-wrapper">
+                        <select id="goal-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <div class="progress-preview">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="goal-preview-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span id="goal-progress-text">0%</span>
+                        <span id="goal-remaining-text">$0 remaining</span>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-goal">Cancel</button>
+                    <button type="submit" class="btn-primary" id="save-goal">Save Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="transaction-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-edit"></i> Edit Transaction</h3>
+            <form id="edit-transaction-form">
+                <!-- Same fields as add transaction form -->
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle" id="notification-icon"></i>
+        <span id="notification-text"></span>
+    </div>
+
+    <!-- Import Data Input -->
+    <input type="file" id="import-file-input" accept=".json" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>

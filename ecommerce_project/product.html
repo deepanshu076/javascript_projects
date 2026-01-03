@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | ShopEasy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product-details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>ShopEasy</span>
+                    </a>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <button class="search-btn">Search</button>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-box"></i>
+                        <span>Categories</span>
+                    </a>
+                </div>
+                
+                <div class="user-actions">
+                    <button class="icon-btn" id="wishlist-btn">
+                        <i class="far fa-heart"></i>
+                        <span class="badge" id="wishlist-count">0</span>
+                    </button>
+                    <button class="icon-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="#" id="product-category-link">Category</a>
+        <i class="fas fa-chevron-right"></i>
+        <span id="product-name-breadcrumb">Product Name</span>
+    </div>
+
+    <!-- Product Details -->
+    <main class="product-details container">
+        <div class="product-main">
+            <!-- Product Images -->
+            <div class="product-images">
+                <div class="main-image">
+                    <img id="main-product-image" src="" alt="Product Image">
+                    <span class="badge sale-badge" id="sale-badge">Sale</span>
+                </div>
+                <div class="thumbnail-images" id="thumbnail-images">
+                    <!-- Thumbnails will be dynamically added -->
+                </div>
+            </div>
+            
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1 id="product-title">Product Title</h1>
+                
+                <div class="product-meta">
+                    <div class="product-rating">
+                        <div class="stars" id="product-stars">
+                            <!-- Stars will be dynamically added -->
+                        </div>
+                        <span id="review-count">(0 reviews)</span>
+                        <span class="separator">|</span>
+                        <span id="product-sku">SKU: N/A</span>
+                        <span class="separator">|</span>
+                        <span id="product-stock">In Stock</span>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="current-price" id="current-price">$0.00</span>
+                        <span class="original-price" id="original-price">$0.00</span>
+                        <span class="discount" id="discount-percentage">0% OFF</span>
+                    </div>
+                </div>
+                
+                <div class="product-description" id="product-description">
+                    <p>Loading product description...</p>
+                </div>
+                
+                <!-- Product Variants -->
+                <div class="product-variants" id="product-variants">
+                    <!-- Variants will be dynamically added -->
+                </div>
+                
+                <!-- Add to Cart -->
+                <div class="add-to-cart">
+                    <div class="quantity-selector">
+                        <button class="qty-btn" id="decrease-qty">-</button>
+                        <input type="number" id="product-quantity" value="1" min="1" max="10">
+                        <button class="qty-btn" id="increase-qty">+</button>
+                    </div>
+                    
+                    <button class="btn-primary" id="add-to-cart-btn">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    
+                    <button class="btn-secondary" id="buy-now-btn">
+                        <i class="fas fa-bolt"></i> Buy Now
+                    </button>
+                    
+                    <button class="icon-btn" id="wishlist-product-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                
+                <!-- Product Actions -->
+                <div class="product-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-exchange-alt"></i> Compare
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-flag"></i> Report
+                    </button>
+                </div>
+                
+                <!-- Product Details -->
+                <div class="product-specs">
+                    <h3>Product Details</h3>
+                    <table id="product-specs-table">
+                        <!-- Specifications will be dynamically added -->
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specifications">Specifications</button>
+                <button class="tab-btn" data-tab="reviews">Reviews (0)</button>
+                <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+                <button class="tab-btn" data-tab="faq">FAQ</button>
+            </div>
+            
+            <div class="tabs-content">
+                <div class="tab-content active" id="description-tab">
+                    <!-- Description content will be loaded -->
+                </div>
+                
+                <div class="tab-content" id="specifications-tab">
+                    <!-- Specifications content will be loaded -->
+                </div>
+                
+                <div class="tab-content" id="reviews-tab">
+                    <div class="reviews-section">
+                        <div class="review-stats">
+                            <div class="overall-rating">
+                                <h3>Customer Reviews</h3>
+                                <div class="rating-average">
+                                    <span class="rating-number" id="average-rating">0.0</span>
+                                    <div class="stars" id="average-stars"></div>
+                                    <span class="total-reviews" id="total-reviews-text">0 reviews</span>
+                                </div>
+                            </div>
+                            <div class="rating-breakdown" id="rating-breakdown">
+                                <!-- Rating breakdown will be dynamically added -->
+                            </div>
+                        </div>
+                        
+                        <div class="add-review">
+                            <h3>Write a Review</h3>
+                            <form id="review-form">
+                                <div class="form-group">
+                                    <label>Rating</label>
+                                    <div class="rating-input">
+                                        <i class="far fa-star" data-rating="1"></i>
+                                        <i class="far fa-star" data-rating="2"></i>
+                                        <i class="far fa-star" data-rating="3"></i>
+                                        <i class="far fa-star" data-rating="4"></i>
+                                        <i class="far fa-star" data-rating="5"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="review-title">Title</label>
+                                    <input type="text" id="review-title" placeholder="Summarize your experience">
+                                </div>
+                                <div class="form-group">
+                                    <label for="review-content">Review</label>
+                                    <textarea id="review-content" rows="4" placeholder="Share your experience with this product"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Submit Review</button>
+                            </form>
+                        </div>
+                        
+                        <div class="reviews-list" id="reviews-list">
+                            <!-- Reviews will be dynamically added -->
+                            <div class="no-reviews">
+                                <i class="fas fa-comment"></i>
+                                <p>No reviews yet. Be the first to review this product!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="shipping-tab">
+                    <!-- Shipping info will be loaded -->
+                </div>
+                
+                <div class="tab-content" id="faq-tab">
+                    <!-- FAQ will be loaded -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Products -->
+        <div class="related-products">
+            <h2 class="section-title">Related Products</h2>
+            <div class="products-grid" id="related-products-grid">
+                <!-- Related products will be dynamically added -->
+            </div>
+        </div>
+        
+        <!-- Recently Viewed -->
+        <div class="recently-viewed">
+            <h2 class="section-title">Recently Viewed</h2>
+            <div class="products-grid" id="recently-viewed-grid">
+                <!-- Recently viewed products will be dynamically added -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="footer">
+        <!-- Same footer content as index.html -->
+    </footer>
+
+    <!-- Cart Sidebar (Same as index.html) -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <!-- Same cart sidebar as index.html -->
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle" id="notification-icon"></i>
+        <span id="notification-text">Product added to cart!</span>
+    </div>
+
+    <script src="components.js"></script>
+    <script src="product.js"></script>
+</body>
+</html>

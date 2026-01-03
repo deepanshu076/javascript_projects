@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogSpace - Read, Write, Share</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-blog"></i>
+                <span>BlogSpace</span>
+            </a>
+            
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#categories" class="nav-link">
+                    <i class="fas fa-tags"></i> Categories
+                </a>
+                <a href="#about" class="nav-link">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+                
+                <!-- Dynamic based on auth status -->
+                <div class="auth-links" id="auth-links">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Share Your Thoughts With The World</h1>
+                <p>Write, publish, and engage with a community of passionate writers and readers.</p>
+                <div class="hero-buttons">
+                    <a href="#featured" class="btn btn-primary">
+                        <i class="fas fa-book-reader"></i> Start Reading
+                    </a>
+                    <a href="create-post.html" class="btn btn-secondary" id="write-post-btn">
+                        <i class="fas fa-pen"></i> Write a Post
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Featured Posts -->
+        <section class="featured-posts" id="featured">
+            <div class="section-header">
+                <h2><i class="fas fa-star"></i> Featured Posts</h2>
+                <a href="#all-posts" class="view-all">View All →</a>
+            </div>
+            
+            <div class="featured-grid" id="featured-posts">
+                <!-- Featured posts will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Recent Posts -->
+        <section class="recent-posts" id="all-posts">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> Recent Posts</h2>
+                <div class="sort-options">
+                    <select id="sort-posts">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="posts-grid" id="posts-grid">
+                <!-- All posts will be loaded here -->
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading posts...</p>
+                </div>
+            </div>
+            
+            <div class="load-more">
+                <button class="btn btn-outline" id="load-more-btn">
+                    <i class="fas fa-plus"></i> Load More Posts
+                </button>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories" id="categories">
+            <h2><i class="fas fa-tags"></i> Browse by Category</h2>
+            <div class="categories-grid" id="categories-grid">
+                <!-- Categories will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="cta-content">
+                <h2>Ready to Share Your Story?</h2>
+                <p>Join our community of writers and start publishing today.</p>
+                <a href="register.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Join Now
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-blog"></i> BlogSpace</h3>
+                    <p>A platform for writers to share their thoughts and readers to discover amazing content.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 BlogSpace. Built for learning JavaScript CRUD operations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal (for quick login) -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle" id="notification-icon"></i>
+        <span id="notification-text"></span>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/blog.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
